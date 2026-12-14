@@ -2,6 +2,8 @@
 
 Currículo profissional desenvolvido em React, TypeScript e CSS moderno.
 
+LINK: https://thales-boardman.github.io/novo-curr-culo/#curriculo
+
 ## Desenvolvimento
 
 ```bash
