@@ -30,6 +30,9 @@ const copy = {
       'Suporte técnico e manutenção de conteúdo institucional.',
       'Criação de landing pages e páginas informativas.',
       'Automação com Python para coleta de notícias e classificação de e-mails.',
+      'Atendimento presencial e online ao público interno e externo, com orientação sobre o site da Prefeitura, acesso administrativo e Expresso/e-mail.',
+      'Manutenção de computadores e periféricos.',
+      'Acompanhamento e cuidado de crianças e adolescentes na BACI de Santo Afonso.',
     ],
     educationTitle: 'Formação',
     education: [
@@ -42,7 +45,7 @@ const copy = {
     softTitle: 'Competências',
     soft: ['Organização', 'Trabalho em equipe', 'Resolução de problemas', 'Aprendizado rápido', 'Resiliência', 'Comunicação direta'],
     languagesTitle: 'Idiomas',
-    languages: ['Português — nativo', 'Inglês'],
+    languages: ['Português — nativo', 'Inglês — intermediário'],
     certificatesTitle: 'Certificados',
     certificates: ['Superior de Tecnologia em Desenvolvimento Web', 'Web Designer', 'Editor de Imagens', 'Editor de Vídeos', 'Adobe Dreamweaver', 'Jornada Python', 'CodeIgniter 4 — Desenvolva Sites com Qualidade', 'Imersão em Inteligência Artificial', 'TQI Fullstack Developer — DIO'],
     projectsTitle: 'Projetos selecionados',
@@ -79,6 +82,9 @@ const copy = {
       'Technical support and institutional content maintenance.',
       'Development of landing pages and informational pages.',
       'Python automation for news collection and email classification.',
+      'In-person and online support for internal and external users, guiding them through the City Hall website, administrator access, and Expresso/email.',
+      'Computer and peripheral maintenance.',
+      'Care and supervision of children and adolescents at BACI in Santo Afonso.',
     ],
     educationTitle: 'Education',
     education: [
@@ -91,7 +97,7 @@ const copy = {
     softTitle: 'Core competencies',
     soft: ['Organization', 'Teamwork', 'Problem-solving', 'Fast learning', 'Resilience', 'Direct communication'],
     languagesTitle: 'Languages',
-    languages: ['Portuguese — native', 'English'],
+    languages: ['Portuguese — native', 'English — intermediate'],
     certificatesTitle: 'Certificates',
     certificates: ['Higher Technology Degree in Web Development', 'Web Designer', 'Image Editor', 'Video Editor', 'Adobe Dreamweaver', 'Python Journey', 'CodeIgniter 4 — Quality Website Development', 'Artificial Intelligence in Practice', 'TQI Fullstack Developer — DIO'],
     projectsTitle: 'Selected projects',
@@ -290,6 +296,7 @@ function PrintDocument({ language }: { language: Language }) {
           <p>{t.role}</p>
         </div>
         <div className="print-contact">
+          <p>{isPt ? 'Novo Hamburgo — RS' : 'Novo Hamburgo, RS, Brazil'}</p>
           <p>thalesboardman@gmail.com</p>
           <p>+55 (51) 99361-7426</p>
           <p>linkedin.com/in/thales-boardman-898284258</p>
@@ -487,6 +494,7 @@ function App() {
 
           <section>
             <h2>01 / <ScrambleText text={language === 'pt' ? 'Contato' : 'Contact'} /></h2>
+            <p className="side-line">{language === 'pt' ? 'Novo Hamburgo — RS' : 'Novo Hamburgo, RS, Brazil'}</p>
             <a href="mailto:thalesboardman@gmail.com">thalesboardman@gmail.com</a>
             <a href="tel:+5551993617426">+55 (51) 99361-7426</a>
             <a href="https://www.linkedin.com/in/thales-boardman-898284258/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
