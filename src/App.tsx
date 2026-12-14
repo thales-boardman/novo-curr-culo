@@ -161,6 +161,90 @@ function MatrixRain() {
   return <canvas ref={canvasRef} className="matrix-rain" aria-hidden="true" />
 }
 
+function ProjectsPage({ language, onResume }: { language: Language; onResume: () => void }) {
+  const isPt = language === 'pt'
+  const professional = isPt
+    ? [
+        ['Site Cusco', 'Drupal / CSS', 'Criação de páginas internas utilizando Drupal, CSS e layout institucional.', 'https://www.novohamburgo.rs.gov.br/cusco'],
+        ['Formulários da Prefeitura', 'Desenvolvimento web', 'Desenvolvimento de 68 formulários personalizados para setores internos e externos da Prefeitura.', 'https://www.novohamburgo.rs.gov.br/cusco/cidadao'],
+        ['Nova Intranet', 'CodeIgniter 4', 'Modelo inicial com footer responsivo, busca, login, upload, gerenciamento de ramais e recursos de acessibilidade.', 'https://www.youtube.com/watch?v=ZHB-f88vuvU'],
+        ['Marketplace de NFTs', 'React / TypeScript', 'Desafio técnico com catálogo, busca, filtros, favoritos, carrinho, checkout simulado e testes Playwright.', 'https://github.com/thales-boardman/frontend-challenge-Jungle-Gaming'],
+        ['GitHub / Automações', 'Python / APIs', 'Projetos, gerador de assinatura institucional e automação de notícias e e-mails por API e planilhas.', 'https://github.com/thales-boardman?tab=repositories'],
+      ]
+    : [
+        ['Cusco Website', 'Drupal / CSS', 'Creation of internal pages using Drupal, CSS, and the institutional layout.', 'https://www.novohamburgo.rs.gov.br/cusco'],
+        ['City Hall Forms', 'Web development', 'Development of 68 custom forms for internal departments and public-facing services.', 'https://www.novohamburgo.rs.gov.br/cusco/cidadao'],
+        ['New Intranet', 'CodeIgniter 4', 'Initial model with responsive footer, search, login, uploads, extension management, and accessibility features.', 'https://www.youtube.com/watch?v=ZHB-f88vuvU'],
+        ['NFT Marketplace', 'React / TypeScript', 'Technical challenge with catalog, search, filters, favorites, cart, simulated checkout, and Playwright tests.', 'https://github.com/thales-boardman/frontend-challenge-Jungle-Gaming'],
+        ['GitHub / Automations', 'Python / APIs', 'Public repositories, institutional signature generator, and news and email automation through APIs and spreadsheets.', 'https://github.com/thales-boardman?tab=repositories'],
+      ]
+
+  const personal = isPt
+    ? [
+        ['Landing Page Obra Fácil', 'HTML / CSS', 'Projeto do Instituto Evoluir com foco em boas práticas de HTML e CSS.'],
+        ['Estoque de Produtos', 'Java / Spring Boot', 'API REST com cadastro, busca, listagem e exclusão, com testes JUnit e Mockito.'],
+        ['Sistema de Aprovação de Despesas', 'Java', 'Simulação do padrão Chain of Responsibility com limites de aprovação por responsável.'],
+        ['Banco Java', 'Java / POO', 'Banco fictício desenvolvido em VS Code para praticar conceitos de orientação a objetos.'],
+        ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com VS Code utilizando ícones em vez de imagens.'],
+        ['Projeto História', 'HTML / CSS / React', 'Site pessoal sobre acontecimentos históricos, atualmente em desenvolvimento.'],
+      ]
+    : [
+        ['Obra Fácil Landing Page', 'HTML / CSS', 'Instituto Evoluir course project focused on HTML and CSS best practices.'],
+        ['Product Inventory', 'Java / Spring Boot', 'REST API for registration, search, listing, and deletion, with JUnit and Mockito tests.'],
+        ['Expense Approval System', 'Java', 'Chain of Responsibility implementation with approval limits for each responsible role.'],
+        ['Java Bank', 'Java / OOP', 'Fictional bank application developed in VS Code to practice object-oriented concepts.'],
+        ['Memory Game', 'JavaScript', 'Game built in VS Code using icons instead of images.'],
+        ['History Project', 'HTML / CSS / React', 'Personal website about historical events, currently under development.'],
+      ]
+
+  return (
+    <main className="projects-page">
+      <header className="projects-hero">
+        <p className="eyebrow"><span>●</span> THALES.ALVE//PROJECTS</p>
+        <h1>{isPt ? 'PROJETOS' : 'PROJECTS'}<strong>{isPt ? 'DESENVOLVIDOS' : 'DEVELOPED'}</strong></h1>
+        <p>{isPt ? 'Experiência profissional e projetos pessoais selecionados.' : 'Selected professional experience and personal projects.'}</p>
+      </header>
+
+      <section className="projects-section-page">
+        <div className="projects-heading">
+          <span>01</span>
+          <h2>{isPt ? 'Projetos profissionais' : 'Professional projects'}</h2>
+        </div>
+        <div className="project-grid-page">
+          {professional.map(([title, type, description, link], index) => (
+            <article className="project-card-page" key={title}>
+              <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+              <p>{type}</p>
+              <h3><ScrambleText text={title} /></h3>
+              <span className="project-description">{description}</span>
+              <a href={link} target="_blank" rel="noreferrer">{isPt ? 'Ver projeto' : 'View project'} ↗</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="projects-section-page">
+        <div className="projects-heading">
+          <span>02</span>
+          <h2>{isPt ? 'Projetos pessoais' : 'Personal projects'}</h2>
+        </div>
+        <div className="project-grid-page personal-grid">
+          {personal.map(([title, type, description], index) => (
+            <article className="project-card-page" key={title}>
+              <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+              <p>{type}</p>
+              <h3><ScrambleText text={title} /></h3>
+              <span className="project-description">{description}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <button className="back-resume" onClick={onResume}>← <ScrambleText text={isPt ? 'Voltar ao currículo' : 'Back to resume'} /></button>
+    </main>
+  )
+}
+
 function App() {
   const [language, setLanguage] = useState<Language>(() => (localStorage.getItem('resume-language') as Language) || 'pt')
   const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('resume-theme') as 'dark' | 'light') || 'dark')
@@ -170,7 +254,16 @@ function App() {
     (localStorage.getItem('resume-font-size') as 'small' | 'medium' | 'large') || 'medium',
   )
   const [fontMenuOpen, setFontMenuOpen] = useState(false)
+  const [page, setPage] = useState<'resume' | 'projects'>(() =>
+    window.location.hash === '#projetos' ? 'projects' : 'resume',
+  )
   const t = copy[language]
+
+  useEffect(() => {
+    const syncPage = () => setPage(window.location.hash === '#projetos' ? 'projects' : 'resume')
+    window.addEventListener('hashchange', syncPage)
+    return () => window.removeEventListener('hashchange', syncPage)
+  }, [])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -196,6 +289,13 @@ function App() {
     setMenuOpen(false)
   }
 
+  function openPage(next: 'resume' | 'projects') {
+    window.location.hash = next === 'projects' ? 'projetos' : 'curriculo'
+    setPage(next)
+    setMenuOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <div className={`${languageAnimating ? 'app language-transition' : 'app'} font-${fontSize}`}>
       {languageAnimating && <MatrixRain />}
@@ -205,7 +305,8 @@ function App() {
           <span className="status-dot" />
         </button>
         <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Navegação principal">
-          <button onClick={() => scrollTo('profile')}><ScrambleText text={t.navResume} /></button>
+          <button className={page === 'resume' ? 'nav-active' : ''} onClick={() => openPage('resume')}><ScrambleText text={t.navResume} /></button>
+          <button className={page === 'projects' ? 'nav-active' : ''} onClick={() => openPage('projects')}><ScrambleText text={t.navProjects} /></button>
           <div className={fontMenuOpen ? 'font-dropdown font-dropdown-open' : 'font-dropdown'}>
             <button onClick={() => setFontMenuOpen(!fontMenuOpen)}>
               <ScrambleText text={language === 'pt' ? 'Tamanho da fonte ▼' : 'Font size ▼'} />
@@ -239,6 +340,9 @@ function App() {
         </div>
       </header>
 
+      {page === 'projects' ? (
+        <ProjectsPage language={language} onResume={() => openPage('resume')} />
+      ) : (
       <main className="resume">
         <aside className="sidebar" id="contact">
           <div className="profile-frame">
@@ -336,24 +440,9 @@ function App() {
             </div>
           </section>
 
-          <section className="section projects-section" id="projects">
-            <div className="section-index">05</div>
-            <div>
-              <h2><ScrambleText text={t.projectsTitle} /></h2>
-              <div className="project-grid">
-                {t.projects.map(([title, type, description], index) => (
-                  <article className="project-card" key={title}>
-                    <div className="project-number">{String(index + 1).padStart(2, '0')}</div>
-                    <p>{type}</p>
-                    <h3><ScrambleText text={title} /></h3>
-                    <span>{description}</span>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
         </article>
       </main>
+      )}
 
       <footer>
         <span>THALES.ALVES_BOARDMAN</span>
