@@ -73,7 +73,7 @@
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
 
 .nav { display: flex; height: 100%; align-items: center; padding-left: 28px; gap: 4px; }
-.nav button { border: 0; background: transparent; color: var(--muted); padding: 12px 16px; font-size: 13px; }
+.nav button { border: 0; background: transparent; color: var(--muted); padding: 12px 16px; font-size: 15px; }
 .nav button:hover { color: var(--green); }
 .nav button.nav-active { color: var(--green); }
 .font-dropdown { position: relative; height: 100%; display: flex; align-items: center; }
@@ -189,7 +189,7 @@
 }
 @keyframes scan { 0%,100% { top: 24px; } 50% { top: 150px; } }
 
-.availability { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--green); font-size: 10px; text-transform: uppercase; letter-spacing: .8px; margin: 0 0 22px; }
+.availability { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--green); font-size: var(--resume-small, 12px); text-transform: uppercase; letter-spacing: .8px; margin: 0 0 22px; }
 .availability span { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
 
 .sidebar section { border-top: 1px solid var(--line); padding: 18px 0 10px; }
@@ -366,9 +366,9 @@ footer { height: 48px; max-width: 1440px; margin: 0 auto; border-inline: 1px sol
 .language-transition .sidebar,
 .language-transition .topbar { filter: brightness(.75) saturate(.7); }
 
-.font-small { --resume-body: 12px; --resume-side: 10px; --resume-small: 10px; }
-.font-medium { --resume-body: 15px; --resume-side: 11px; --resume-small: 11px; }
-.font-large { --resume-body: 17px; --resume-side: 13px; --resume-small: 12px; }
+.font-small { --resume-body: 14px; --resume-side: 12px; --resume-small: 12px; }
+.font-medium { --resume-body: 17px; --resume-side: 14px; --resume-small: 14px; }
+.font-large { --resume-body: 19px; --resume-side: 16px; --resume-small: 16px; }
 .profile-section p { font-size: var(--resume-body); }
 .sidebar a,
 .side-line { font-size: var(--resume-side); }
