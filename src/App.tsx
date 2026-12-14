@@ -248,6 +248,113 @@ function ProjectsPage({ language, onResume }: { language: Language; onResume: ()
   )
 }
 
+function PrintDocument({ language }: { language: Language }) {
+  const t = copy[language]
+  const isPt = language === 'pt'
+  const professional = isPt
+    ? [
+        ['Site Cusco', 'Drupal / CSS', 'Criação de páginas internas utilizando Drupal, CSS e layout institucional.', 'https://www.novohamburgo.rs.gov.br/cusco'],
+        ['Formulários da Prefeitura', 'Desenvolvimento web', 'Desenvolvimento de 68 formulários personalizados para setores internos e externos.', 'https://www.novohamburgo.rs.gov.br/cusco/cidadao'],
+        ['Nova Intranet', 'CodeIgniter 4', 'Modelo inicial com busca, login, upload, gerenciamento de ramais e recursos de acessibilidade.', 'https://www.youtube.com/watch?v=ZHB-f88vuvU'],
+        ['Marketplace de NFTs', 'React / TypeScript', 'Catálogo, filtros, favoritos, carrinho, checkout simulado e testes Playwright.', 'https://github.com/thales-boardman/frontend-challenge-Jungle-Gaming'],
+      ]
+    : [
+        ['Cusco Website', 'Drupal / CSS', 'Creation of internal pages using Drupal, CSS, and the institutional layout.', 'https://www.novohamburgo.rs.gov.br/cusco'],
+        ['City Hall Forms', 'Web development', 'Development of 68 custom forms for internal departments and public-facing services.', 'https://www.novohamburgo.rs.gov.br/cusco/cidadao'],
+        ['New Intranet', 'CodeIgniter 4', 'Initial model with search, login, uploads, extension management, and accessibility features.', 'https://www.youtube.com/watch?v=ZHB-f88vuvU'],
+        ['NFT Marketplace', 'React / TypeScript', 'Catalog, filters, favorites, cart, simulated checkout, and Playwright tests.', 'https://github.com/thales-boardman/frontend-challenge-Jungle-Gaming'],
+      ]
+  const personal = isPt
+    ? [
+        ['Currículo Profissional', 'React / TypeScript', 'Redesign responsivo com temas, tradução PT/EN, página de projetos e impressão em PDF.', 'https://github.com/thales-boardman/novo-curr-culo'],
+        ['Landing Page Obra Fácil', 'HTML / CSS', 'Projeto do Instituto Evoluir com boas práticas de HTML e CSS.', null],
+        ['Estoque de Produtos', 'Java / Spring Boot', 'API REST com cadastro, busca, listagem e exclusão, com testes JUnit e Mockito.', null],
+        ['Sistema de Aprovação de Despesas', 'Java', 'Simulação do padrão Chain of Responsibility com limites de aprovação por responsável.', null],
+        ['Banco Java', 'Java / POO', 'Banco fictício para praticar conceitos de orientação a objetos.', null],
+        ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com ícones em vez de imagens.', null],
+      ]
+    : [
+        ['Professional Resume', 'React / TypeScript', 'Responsive redesign with themes, PT/EN translation, a projects page, and PDF-ready printing.', 'https://github.com/thales-boardman/novo-curr-culo'],
+        ['Obra Fácil Landing Page', 'HTML / CSS', 'Instituto Evoluir course project following HTML and CSS best practices.', null],
+        ['Product Inventory', 'Java / Spring Boot', 'REST API for registration, search, listing, and deletion, with JUnit and Mockito tests.', null],
+        ['Expense Approval System', 'Java', 'Chain of Responsibility implementation with approval limits for each role.', null],
+        ['Java Bank', 'Java / OOP', 'Fictional bank application for practicing object-oriented concepts.', null],
+        ['Memory Game', 'JavaScript', 'Game developed using icons instead of images.', null],
+      ]
+
+  return (
+    <div className="print-document">
+      <header className="print-header">
+        <div>
+          <h1>Thales Alves Boardman</h1>
+          <p>{t.role}</p>
+        </div>
+        <div className="print-contact">
+          <p>thalesboardman@gmail.com</p>
+          <p>+55 (51) 99361-7426</p>
+          <p>linkedin.com/in/thales-boardman-898284258</p>
+          <p>github.com/thales-boardman</p>
+        </div>
+      </header>
+
+      <section className="print-section">
+        <h2>{t.profileTitle}</h2>
+        <p>{t.profile}</p>
+        <p>{t.profile2}</p>
+        <p>{t.profile3}</p>
+      </section>
+
+      <section className="print-section">
+        <h2>{t.experienceTitle}</h2>
+        <h3>{t.position} — {t.company}</h3>
+        <p className="print-period">{t.period}</p>
+        <ul>{t.experience.map(item => <li key={item}>{item}</li>)}</ul>
+      </section>
+
+      <section className="print-section print-columns">
+        <div>
+          <h2>{t.educationTitle}</h2>
+          {t.education.map(([title, detail]) => <p key={title}><strong>{title}</strong><br />{detail}</p>)}
+        </div>
+        <div>
+          <h2>{t.skillsTitle}</h2>
+          <p>{t.skills.join(' • ')}</p>
+          <h2>{t.languagesTitle}</h2>
+          <p>{t.languages.join(' • ')}</p>
+        </div>
+      </section>
+
+      <section className="print-section page-break">
+        <h2>{isPt ? 'Projetos profissionais' : 'Professional projects'}</h2>
+        <div className="print-project-grid">
+          {professional.map(([title, type, description, link]) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <p className="print-project-type">{type}</p>
+              <p>{description}</p>
+              <p className="print-link">{link}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="print-section">
+        <h2>{isPt ? 'Projetos pessoais' : 'Personal projects'}</h2>
+        <div className="print-project-grid">
+          {personal.map(([title, type, description, link]) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <p className="print-project-type">{type}</p>
+              <p>{description}</p>
+              {link && <p className="print-link">{link}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  )
+}
+
 function App() {
   const [language, setLanguage] = useState<Language>(() => (localStorage.getItem('resume-language') as Language) || 'pt')
   type Palette = 'matrix-dark' | 'matrix-light' | 'blue' | 'amber'
@@ -302,12 +409,6 @@ function App() {
   }
 
   function exportPdf() {
-    if (page === 'projects') {
-      setPage('resume')
-      window.location.hash = 'curriculo'
-      window.setTimeout(() => window.print(), 120)
-      return
-    }
     window.print()
   }
 
@@ -479,6 +580,7 @@ function App() {
         <span>THALES.ALVES_BOARDMAN</span>
         <span>© 2026</span>
       </footer>
+      <PrintDocument language={language} />
     </div>
   )
 }
