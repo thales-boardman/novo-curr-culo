@@ -75,6 +75,42 @@
 .nav { display: flex; height: 100%; align-items: center; padding-left: 28px; gap: 4px; }
 .nav button { border: 0; background: transparent; color: var(--muted); padding: 12px 16px; font-size: 13px; }
 .nav button:hover { color: var(--green); }
+.font-dropdown { position: relative; height: 100%; display: flex; align-items: center; }
+.font-dropdown > button { height: auto; }
+.font-menu {
+  position: absolute;
+  top: calc(100% - 8px);
+  left: 8px;
+  min-width: 150px;
+  display: grid;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: .16s ease;
+}
+.font-dropdown-open .font-menu,
+.font-dropdown:hover .font-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.font-menu button {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  padding: 9px 10px;
+  font-size: 12px;
+}
+.font-menu button:last-child { border-bottom: 0; }
+.font-menu button:hover,
+.font-menu button.active { color: var(--green); background: var(--surface-2); }
 
 .controls { display: flex; height: 100%; align-items: center; padding-right: 24px; }
 .theme-button, .print-button, .menu-button {
@@ -214,6 +250,25 @@ footer { height: 48px; max-width: 1440px; margin: 0 auto; border-inline: 1px sol
 .language-transition .sidebar,
 .language-transition .topbar { filter: brightness(.75) saturate(.7); }
 
+.font-small { --resume-body: 12px; --resume-side: 10px; --resume-small: 10px; }
+.font-medium { --resume-body: 15px; --resume-side: 11px; --resume-small: 11px; }
+.font-large { --resume-body: 17px; --resume-side: 13px; --resume-small: 12px; }
+.profile-section p { font-size: var(--resume-body); }
+.sidebar a,
+.side-line { font-size: var(--resume-side); }
+.skill-grid span,
+.certificates li,
+.timeline-item p,
+.project-card p,
+.project-card > span,
+.role,
+.experience-head time { font-size: var(--resume-small); }
+.experience-list li,
+.soft-grid span,
+.timeline-item h3,
+.project-card h3 { font-size: var(--resume-small); }
+.project-card > span { line-height: 1.65; }
+
 @media (max-width: 980px) {
   .topbar { grid-template-columns: 180px 1fr auto; }
   .brand { width: 180px; }
@@ -243,8 +298,10 @@ footer { height: 48px; max-width: 1440px; margin: 0 auto; border-inline: 1px sol
     border-bottom: 1px solid var(--line);
     padding: 8px 16px;
   }
-  .nav-open { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .nav-open { display: grid; grid-template-columns: repeat(2, 1fr); }
   .nav button { width: 100%; }
+  .font-dropdown { height: auto; }
+  .font-menu { left: 8px; right: 8px; top: 46px; }
   .resume { display: block; border-inline: 0; }
   .sidebar { border-right: 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 150px 1fr; gap: 12px 18px; }
   .profile-frame { grid-row: 1 / span 2; width: 150px; height: 150px; margin: 0; }

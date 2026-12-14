@@ -113,15 +113,15 @@ function ScrambleText({ text }: { text: string }) {
     const interval = window.setInterval(() => {
       setDisplay(
         text.split('').map((char, index) =>
-          char === ' ' ? ' ' : index < frame / 2 ? char : chars[Math.floor(Math.random() * chars.length)],
+          char === ' ' ? ' ' : index < frame ? char : chars[Math.floor(Math.random() * chars.length)],
         ).join(''),
       )
       frame++
-      if (frame > text.length * 2) {
+      if (frame > text.length) {
         setDisplay(text)
         window.clearInterval(interval)
       }
-    }, 24)
+    }, 5)
     return () => window.clearInterval(interval)
   }, [text])
 
@@ -166,6 +166,10 @@ function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('resume-theme') as 'dark' | 'light') || 'dark')
   const [menuOpen, setMenuOpen] = useState(false)
   const [languageAnimating, setLanguageAnimating] = useState(false)
+  const [fontSize, setFontSize] = useState<'small' | 'medium' | 'large'>(() =>
+    (localStorage.getItem('resume-font-size') as 'small' | 'medium' | 'large') || 'medium',
+  )
+  const [fontMenuOpen, setFontMenuOpen] = useState(false)
   const t = copy[language]
 
   useEffect(() => {
@@ -173,14 +177,18 @@ function App() {
     localStorage.setItem('resume-theme', theme)
   }, [theme])
 
+  useEffect(() => {
+    localStorage.setItem('resume-font-size', fontSize)
+  }, [fontSize])
+
   function changeLanguage(next: Language) {
     if (next === language) return
     setLanguageAnimating(true)
     window.setTimeout(() => {
       setLanguage(next)
       localStorage.setItem('resume-language', next)
-    }, 280)
-    window.setTimeout(() => setLanguageAnimating(false), 1100)
+    }, 100)
+    window.setTimeout(() => setLanguageAnimating(false), 650)
   }
 
   function scrollTo(id: string) {
@@ -189,7 +197,7 @@ function App() {
   }
 
   return (
-    <div className={languageAnimating ? 'app language-transition' : 'app'}>
+    <div className={`${languageAnimating ? 'app language-transition' : 'app'} font-${fontSize}`}>
       {languageAnimating && <MatrixRain />}
       <header className="topbar">
         <button className="brand" onClick={() => scrollTo('profile')} aria-label="Voltar ao início">
@@ -198,8 +206,22 @@ function App() {
         </button>
         <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Navegação principal">
           <button onClick={() => scrollTo('profile')}><ScrambleText text={t.navResume} /></button>
-          <button onClick={() => scrollTo('projects')}><ScrambleText text={t.navProjects} /></button>
-          <button onClick={() => scrollTo('contact')}><ScrambleText text={t.navContact} /></button>
+          <div className={fontMenuOpen ? 'font-dropdown font-dropdown-open' : 'font-dropdown'}>
+            <button onClick={() => setFontMenuOpen(!fontMenuOpen)}>
+              <ScrambleText text={language === 'pt' ? 'Tamanho da fonte ▼' : 'Font size ▼'} />
+            </button>
+            <div className="font-menu">
+              <button className={fontSize === 'small' ? 'active' : ''} onClick={() => { setFontSize('small'); setFontMenuOpen(false) }}>
+                {language === 'pt' ? 'Pequena' : 'Small'}
+              </button>
+              <button className={fontSize === 'medium' ? 'active' : ''} onClick={() => { setFontSize('medium'); setFontMenuOpen(false) }}>
+                {language === 'pt' ? 'Média' : 'Medium'}
+              </button>
+              <button className={fontSize === 'large' ? 'active' : ''} onClick={() => { setFontSize('large'); setFontMenuOpen(false) }}>
+                {language === 'pt' ? 'Grande' : 'Large'}
+              </button>
+            </div>
+          </div>
         </nav>
         <div className="controls">
           <button className="theme-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Alternar contraste">
