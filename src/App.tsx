@@ -179,22 +179,24 @@ function ProjectsPage({ language, onResume }: { language: Language; onResume: ()
         ['GitHub / Automations', 'Python / APIs', 'Public repositories, institutional signature generator, and news and email automation through APIs and spreadsheets.', 'https://github.com/thales-boardman?tab=repositories'],
       ]
 
-  const personal = isPt
+  const personal: Array<[string, string, string, string | null]> = isPt
     ? [
-        ['Landing Page Obra Fácil', 'HTML / CSS', 'Projeto do Instituto Evoluir com foco em boas práticas de HTML e CSS.'],
-        ['Estoque de Produtos', 'Java / Spring Boot', 'API REST com cadastro, busca, listagem e exclusão, com testes JUnit e Mockito.'],
-        ['Sistema de Aprovação de Despesas', 'Java', 'Simulação do padrão Chain of Responsibility com limites de aprovação por responsável.'],
-        ['Banco Java', 'Java / POO', 'Banco fictício desenvolvido em VS Code para praticar conceitos de orientação a objetos.'],
-        ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com VS Code utilizando ícones em vez de imagens.'],
-        ['Projeto História', 'HTML / CSS / React', 'Site pessoal sobre acontecimentos históricos, atualmente em desenvolvimento.'],
+        ['Currículo Profissional', 'React / TypeScript', 'Redesign responsivo do currículo com identidade visual inspirada em Matrix, temas personalizáveis, tradução PT/EN, página de projetos e impressão preparada para PDF.', 'https://github.com/thales-boardman/novo-curr-culo'],
+        ['Landing Page Obra Fácil', 'HTML / CSS', 'Projeto do Instituto Evoluir com foco em boas práticas de HTML e CSS.', null],
+        ['Estoque de Produtos', 'Java / Spring Boot', 'API REST com cadastro, busca, listagem e exclusão, com testes JUnit e Mockito.', null],
+        ['Sistema de Aprovação de Despesas', 'Java', 'Simulação do padrão Chain of Responsibility com limites de aprovação por responsável.', null],
+        ['Banco Java', 'Java / POO', 'Banco fictício desenvolvido em VS Code para praticar conceitos de orientação a objetos.', null],
+        ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com VS Code utilizando ícones em vez de imagens.', null],
+        ['Projeto História', 'HTML / CSS / React', 'Site pessoal sobre acontecimentos históricos, atualmente em desenvolvimento.', null],
       ]
     : [
-        ['Obra Fácil Landing Page', 'HTML / CSS', 'Instituto Evoluir course project focused on HTML and CSS best practices.'],
-        ['Product Inventory', 'Java / Spring Boot', 'REST API for registration, search, listing, and deletion, with JUnit and Mockito tests.'],
-        ['Expense Approval System', 'Java', 'Chain of Responsibility implementation with approval limits for each responsible role.'],
-        ['Java Bank', 'Java / OOP', 'Fictional bank application developed in VS Code to practice object-oriented concepts.'],
-        ['Memory Game', 'JavaScript', 'Game built in VS Code using icons instead of images.'],
-        ['History Project', 'HTML / CSS / React', 'Personal website about historical events, currently under development.'],
+        ['Professional Resume', 'React / TypeScript', 'Responsive résumé redesign with a Matrix-inspired visual identity, customizable themes, PT/EN translation, a projects page, and PDF-ready printing.', 'https://github.com/thales-boardman/novo-curr-culo'],
+        ['Obra Fácil Landing Page', 'HTML / CSS', 'Instituto Evoluir course project focused on HTML and CSS best practices.', null],
+        ['Product Inventory', 'Java / Spring Boot', 'REST API for registration, search, listing, and deletion, with JUnit and Mockito tests.', null],
+        ['Expense Approval System', 'Java', 'Chain of Responsibility implementation with approval limits for each responsible role.', null],
+        ['Java Bank', 'Java / OOP', 'Fictional bank application developed in VS Code to practice object-oriented concepts.', null],
+        ['Memory Game', 'JavaScript', 'Game built in VS Code using icons instead of images.', null],
+        ['History Project', 'HTML / CSS / React', 'Personal website about historical events, currently under development.', null],
       ]
 
   return (
@@ -229,12 +231,13 @@ function ProjectsPage({ language, onResume }: { language: Language; onResume: ()
           <h2>{isPt ? 'Projetos pessoais' : 'Personal projects'}</h2>
         </div>
         <div className="project-grid-page personal-grid">
-          {personal.map(([title, type, description], index) => (
+          {personal.map(([title, type, description, link], index) => (
             <article className="project-card-page" key={title}>
               <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
               <p>{type}</p>
               <h3><ScrambleText text={title} /></h3>
               <span className="project-description">{description}</span>
+              {link && <a href={link} target="_blank" rel="noreferrer">{isPt ? 'Ver projeto' : 'View project'} ↗</a>}
             </article>
           ))}
         </div>
@@ -247,7 +250,9 @@ function ProjectsPage({ language, onResume }: { language: Language; onResume: ()
 
 function App() {
   const [language, setLanguage] = useState<Language>(() => (localStorage.getItem('resume-language') as Language) || 'pt')
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('resume-theme') as 'dark' | 'light') || 'dark')
+  type Palette = 'matrix-dark' | 'matrix-light' | 'blue' | 'amber'
+  const [theme, setTheme] = useState<Palette>(() => (localStorage.getItem('resume-theme') as Palette) || 'matrix-dark')
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [languageAnimating, setLanguageAnimating] = useState(false)
   const [fontSize, setFontSize] = useState<'small' | 'medium' | 'large'>(() =>
@@ -296,6 +301,16 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  function exportPdf() {
+    if (page === 'projects') {
+      setPage('resume')
+      window.location.hash = 'curriculo'
+      window.setTimeout(() => window.print(), 120)
+      return
+    }
+    window.print()
+  }
+
   return (
     <div className={`${languageAnimating ? 'app language-transition' : 'app'} font-${fontSize}`}>
       {languageAnimating && <MatrixRain />}
@@ -325,15 +340,31 @@ function App() {
           </div>
         </nav>
         <div className="controls">
-          <button className="theme-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Alternar contraste">
-            <span className="theme-icon">{theme === 'dark' ? '☀' : '◐'}</span>
-            <span><ScrambleText text={t.contrast} /></span>
-          </button>
+          <div className={themeMenuOpen ? 'theme-dropdown theme-dropdown-open' : 'theme-dropdown'}>
+            <button className="theme-button" onClick={() => setThemeMenuOpen(!themeMenuOpen)} aria-label="Escolher contraste">
+              <span className="theme-icon">◐</span>
+              <span><ScrambleText text={t.contrast} /></span>
+            </button>
+            <div className="theme-menu">
+              <button className={theme === 'matrix-dark' ? 'active' : ''} onClick={() => { setTheme('matrix-dark'); setThemeMenuOpen(false) }}>
+                <span className="palette-preview palette-dark" /> Matrix escuro
+              </button>
+              <button className={theme === 'matrix-light' ? 'active' : ''} onClick={() => { setTheme('matrix-light'); setThemeMenuOpen(false) }}>
+                <span className="palette-preview palette-light" /> Matrix claro
+              </button>
+              <button className={theme === 'blue' ? 'active' : ''} onClick={() => { setTheme('blue'); setThemeMenuOpen(false) }}>
+                <span className="palette-preview palette-blue" /> Azul executivo
+              </button>
+              <button className={theme === 'amber' ? 'active' : ''} onClick={() => { setTheme('amber'); setThemeMenuOpen(false) }}>
+                <span className="palette-preview palette-amber" /> Âmbar contraste
+              </button>
+            </div>
+          </div>
           <div className="language-toggle" aria-label="Selecionar idioma">
             <button className={language === 'pt' ? 'active' : ''} onClick={() => changeLanguage('pt')}>PT</button>
             <button className={language === 'en' ? 'active' : ''} onClick={() => changeLanguage('en')}>EN</button>
           </div>
-          <button className="print-button" onClick={() => window.print()} aria-label="Exportar currículo em PDF">
+          <button className="print-button" onClick={exportPdf} aria-label="Exportar currículo em PDF">
             <span>↓</span><span><ScrambleText text={t.print} /></span>
           </button>
           <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>☰</button>
