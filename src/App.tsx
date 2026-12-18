@@ -41,7 +41,7 @@ const copy = {
       ['Ensino Médio', 'Concluído'],
     ],
     skillsTitle: 'Habilidades técnicas',
-    skills: ['HTML / CSS', 'JavaScript', 'WordPress', 'Drupal', 'CodeIgniter 4', 'PHP básico', 'Python', 'Git / GitHub', 'VS Code', 'Landing pages', 'Editor de imagens', 'Editor de vídeos'],
+    skills: ['HTML / CSS', 'JavaScript', 'TypeScript', 'React.js', 'WordPress', 'Drupal', 'CodeIgniter 4', 'PHP básico', 'Python', 'Git / GitHub', 'VS Code', 'Landing pages', 'Editor de imagens', 'Editor de vídeos'],
     softTitle: 'Competências',
     soft: ['Organização', 'Trabalho em equipe', 'Resolução de problemas', 'Aprendizado rápido', 'Resiliência', 'Comunicação direta'],
     languagesTitle: 'Idiomas',
@@ -93,7 +93,7 @@ const copy = {
       ['High School Diploma', 'Completed'],
     ],
     skillsTitle: 'Technical skills',
-    skills: ['HTML / CSS', 'JavaScript', 'WordPress', 'Drupal', 'CodeIgniter 4', 'Basic PHP', 'Python', 'Git / GitHub', 'VS Code', 'Landing pages', 'Image editing', 'Video editing'],
+    skills: ['HTML / CSS', 'JavaScript', 'TypeScript', 'React.js', 'WordPress', 'Drupal', 'CodeIgniter 4', 'Basic PHP', 'Python', 'Git / GitHub', 'VS Code', 'Landing pages', 'Image editing', 'Video editing'],
     softTitle: 'Core competencies',
     soft: ['Organization', 'Teamwork', 'Problem-solving', 'Fast learning', 'Resilience', 'Direct communication'],
     languagesTitle: 'Languages',
@@ -185,7 +185,7 @@ function ProjectsPage({ language, onResume }: { language: Language; onResume: ()
         ['GitHub / Automations', 'Python / APIs', 'Public repositories, institutional signature generator, and news and email automation through APIs and spreadsheets.', 'https://github.com/thales-boardman?tab=repositories'],
       ]
 
-  const personal: Array<[string, string, string, string | null]> = isPt
+  const personal: Array<[string, string, string, string | null, (string | null)?]> = isPt
     ? [
         ['Currículo Profissional', 'React / TypeScript', 'Redesign responsivo do currículo com identidade visual inspirada em Matrix, temas personalizáveis, tradução PT/EN, página de projetos e impressão preparada para PDF.', 'https://github.com/thales-boardman/novo-curr-culo'],
         ['Landing Page Obra Fácil', 'HTML / CSS', 'Projeto do Instituto Evoluir com foco em boas práticas de HTML e CSS.', null],
@@ -193,7 +193,7 @@ function ProjectsPage({ language, onResume }: { language: Language; onResume: ()
         ['Sistema de Aprovação de Despesas', 'Java', 'Simulação do padrão Chain of Responsibility com limites de aprovação por responsável.', null],
         ['Banco Java', 'Java / POO', 'Banco fictício desenvolvido em VS Code para praticar conceitos de orientação a objetos.', null],
         ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com VS Code utilizando ícones em vez de imagens.', null],
-        ['Projeto História', 'HTML / CSS / React', 'Site pessoal sobre acontecimentos históricos, atualmente em desenvolvimento.', null],
+        ['Projeto História', 'HTML / CSS / React', 'Site pessoal sobre acontecimentos históricos, atualmente em desenvolvimento.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
       ]
     : [
         ['Professional Resume', 'React / TypeScript', 'Responsive résumé redesign with a Matrix-inspired visual identity, customizable themes, PT/EN translation, a projects page, and PDF-ready printing.', 'https://github.com/thales-boardman/novo-curr-culo'],
@@ -202,7 +202,7 @@ function ProjectsPage({ language, onResume }: { language: Language; onResume: ()
         ['Expense Approval System', 'Java', 'Chain of Responsibility implementation with approval limits for each responsible role.', null],
         ['Java Bank', 'Java / OOP', 'Fictional bank application developed in VS Code to practice object-oriented concepts.', null],
         ['Memory Game', 'JavaScript', 'Game built in VS Code using icons instead of images.', null],
-        ['History Project', 'HTML / CSS / React', 'Personal website about historical events, currently under development.', null],
+        ['History Project', 'HTML / CSS / React', 'Personal website about historical events, currently under development.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
       ]
 
   return (
@@ -237,13 +237,14 @@ function ProjectsPage({ language, onResume }: { language: Language; onResume: ()
           <h2>{isPt ? 'Projetos pessoais' : 'Personal projects'}</h2>
         </div>
         <div className="project-grid-page personal-grid">
-          {personal.map(([title, type, description, link], index) => (
+          {personal.map(([title, type, description, link, repositoryLink], index) => (
             <article className="project-card-page" key={title}>
               <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
               <p>{type}</p>
               <h3><ScrambleText text={title} /></h3>
               <span className="project-description">{description}</span>
-              {link && <a href={link} target="_blank" rel="noreferrer">{isPt ? 'Ver projeto' : 'View project'} ↗</a>}
+              {link && <a href={link} target="_blank" rel="noreferrer">{repositoryLink ? (isPt ? 'Ver site' : 'View site') : (isPt ? 'Ver projeto' : 'View project')} ↗</a>}
+              {repositoryLink && <a href={repositoryLink} target="_blank" rel="noreferrer">GitHub ↗</a>}
             </article>
           ))}
         </div>
@@ -263,14 +264,16 @@ function PrintDocument({ language }: { language: Language }) {
         ['Formulários da Prefeitura', 'Desenvolvimento web', 'Desenvolvimento de 68 formulários personalizados para setores internos e externos.', 'https://www.novohamburgo.rs.gov.br/cusco/cidadao'],
         ['Nova Intranet', 'CodeIgniter 4', 'Modelo inicial com busca, login, upload, gerenciamento de ramais e recursos de acessibilidade.', 'https://www.youtube.com/watch?v=ZHB-f88vuvU'],
         ['Marketplace de NFTs', 'React / TypeScript', 'Catálogo, filtros, favoritos, carrinho, checkout simulado e testes Playwright.', 'https://github.com/thales-boardman/frontend-challenge-Jungle-Gaming'],
+        ['GitHub / Automações', 'Python / APIs', 'Projetos, gerador de assinatura institucional e automação de notícias e e-mails por API e planilhas.', 'https://github.com/thales-boardman?tab=repositories'],
       ]
     : [
         ['Cusco Website', 'Drupal / CSS', 'Creation of internal pages using Drupal, CSS, and the institutional layout.', 'https://www.novohamburgo.rs.gov.br/cusco'],
         ['City Hall Forms', 'Web development', 'Development of 68 custom forms for internal departments and public-facing services.', 'https://www.novohamburgo.rs.gov.br/cusco/cidadao'],
         ['New Intranet', 'CodeIgniter 4', 'Initial model with search, login, uploads, extension management, and accessibility features.', 'https://www.youtube.com/watch?v=ZHB-f88vuvU'],
         ['NFT Marketplace', 'React / TypeScript', 'Catalog, filters, favorites, cart, simulated checkout, and Playwright tests.', 'https://github.com/thales-boardman/frontend-challenge-Jungle-Gaming'],
+        ['GitHub / Automations', 'Python / APIs', 'Public repositories, institutional signature generator, and news and email automation through APIs and spreadsheets.', 'https://github.com/thales-boardman?tab=repositories'],
       ]
-  const personal = isPt
+  const personal: Array<[string, string, string, string | null, (string | null)?]> = isPt
     ? [
         ['Currículo Profissional', 'React / TypeScript', 'Redesign responsivo com temas, tradução PT/EN, página de projetos e impressão em PDF.', 'https://github.com/thales-boardman/novo-curr-culo'],
         ['Landing Page Obra Fácil', 'HTML / CSS', 'Projeto do Instituto Evoluir com boas práticas de HTML e CSS.', null],
@@ -278,6 +281,7 @@ function PrintDocument({ language }: { language: Language }) {
         ['Sistema de Aprovação de Despesas', 'Java', 'Simulação do padrão Chain of Responsibility com limites de aprovação por responsável.', null],
         ['Banco Java', 'Java / POO', 'Banco fictício para praticar conceitos de orientação a objetos.', null],
         ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com ícones em vez de imagens.', null],
+        ['Projeto História', 'HTML / CSS / React', 'Site pessoal sobre acontecimentos históricos, atualmente em desenvolvimento.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
       ]
     : [
         ['Professional Resume', 'React / TypeScript', 'Responsive redesign with themes, PT/EN translation, a projects page, and PDF-ready printing.', 'https://github.com/thales-boardman/novo-curr-culo'],
@@ -286,6 +290,7 @@ function PrintDocument({ language }: { language: Language }) {
         ['Expense Approval System', 'Java', 'Chain of Responsibility implementation with approval limits for each role.', null],
         ['Java Bank', 'Java / OOP', 'Fictional bank application for practicing object-oriented concepts.', null],
         ['Memory Game', 'JavaScript', 'Game developed using icons instead of images.', null],
+        ['History Project', 'HTML / CSS / React', 'Personal website about historical events, currently under development.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
       ]
 
   return (
@@ -331,6 +336,17 @@ function PrintDocument({ language }: { language: Language }) {
         </div>
       </section>
 
+      <section className="print-section print-columns">
+        <div>
+          <h2>{t.softTitle}</h2>
+          <p>{t.soft.join(' • ')}</p>
+        </div>
+        <div>
+          <h2>{t.certificatesTitle}</h2>
+          <ul className="print-plain-list">{t.certificates.map(certificate => <li key={certificate}>{certificate}</li>)}</ul>
+        </div>
+      </section>
+
       <section className="print-section page-break">
         <h2>{isPt ? 'Projetos profissionais' : 'Professional projects'}</h2>
         <div className="print-project-grid">
@@ -348,12 +364,13 @@ function PrintDocument({ language }: { language: Language }) {
       <section className="print-section">
         <h2>{isPt ? 'Projetos pessoais' : 'Personal projects'}</h2>
         <div className="print-project-grid">
-          {personal.map(([title, type, description, link]) => (
+          {personal.map(([title, type, description, link, repositoryLink]) => (
             <article key={title}>
               <h3>{title}</h3>
               <p className="print-project-type">{type}</p>
               <p>{description}</p>
               {link && <p className="print-link">{link}</p>}
+              {repositoryLink && <p className="print-link">{repositoryLink}</p>}
             </article>
           ))}
         </div>
@@ -472,8 +489,13 @@ function App() {
             <button className={language === 'pt' ? 'active' : ''} onClick={() => changeLanguage('pt')}>PT</button>
             <button className={language === 'en' ? 'active' : ''} onClick={() => changeLanguage('en')}>EN</button>
           </div>
-          <button className="print-button" onClick={exportPdf} aria-label="Exportar currículo em PDF">
-            <span>↓</span><span><ScrambleText text={t.print} /></span>
+          <button
+            className="print-button"
+            onClick={exportPdf}
+            aria-label={language === 'pt' ? 'Exportar currículo em PDF' : 'Export résumé as PDF'}
+            title={t.print}
+          >
+            <span>↓</span><span className="print-label"><ScrambleText text={t.print} /></span>
           </button>
           <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>☰</button>
         </div>

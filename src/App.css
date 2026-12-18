@@ -471,9 +471,10 @@ footer { height: 48px; max-width: 1440px; margin: 0 auto; border-inline: 1px sol
 @media (max-width: 720px) {
   .topbar { height: 62px; grid-template-columns: 110px 1fr auto; }
   .brand { width: 110px; height: 62px; padding: 0 16px; border-right: 0; }
-  .controls { padding-right: 10px; }
+  .controls { grid-column: 3; padding-right: 10px; }
   .theme-button { display: flex; }
-  .print-button { display: none; }
+  .print-button { display: grid; place-items: center; width: 40px; padding: 0; border-radius: 5px; }
+  .print-label { display: none; }
   .language-toggle { margin-left: 0; }
   .menu-button { display: grid; place-items: center; width: 40px; margin-left: 6px; border-radius: 5px; }
   .nav {
@@ -520,6 +521,15 @@ footer { height: 48px; max-width: 1440px; margin: 0 auto; border-inline: 1px sol
 }
 
 @media (max-width: 460px) {
+  .topbar { grid-template-columns: 72px 1fr auto; }
+  .brand { width: 72px; padding-inline: 10px; }
+  .controls { padding-right: 6px; }
+  .theme-button,
+  .print-button,
+  .menu-button { width: 36px; padding: 0; justify-content: center; }
+  .theme-button > span:last-child { display: none; }
+  .language-toggle button { width: 34px; }
+  .menu-button { margin-left: 4px; }
   .sidebar { display: block; }
   .profile-frame { margin: 0 auto 14px; }
   .sidebar section:nth-of-type(n) { grid-column: auto; }
@@ -557,6 +567,7 @@ footer { height: 48px; max-width: 1440px; margin: 0 auto; border-inline: 1px sol
   .print-section p { margin: 0 0 1.5mm; }
   .print-section ul { margin: 1mm 0 0; padding-left: 5mm; columns: 2; column-gap: 8mm; }
   .print-section li { margin-bottom: 1mm; break-inside: avoid; }
+  .print-plain-list { list-style: disc; }
   .print-period { color: #555; }
   .print-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
   .page-break { break-before: page; }
