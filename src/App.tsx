@@ -187,21 +187,21 @@ function ProjectsPage({ language, onResume }: { language: Language; onResume: ()
 
   const personal: Array<[string, string, string, string | null, (string | null)?]> = isPt
     ? [
-        ['Currículo Profissional', 'React / TypeScript', 'Redesign responsivo do currículo com identidade visual inspirada em Matrix, temas personalizáveis, tradução PT/EN, página de projetos e impressão preparada para PDF.', 'https://github.com/thales-boardman/novo-curr-culo'],
-        ['Landing Page Obra Fácil', 'HTML / CSS', 'Projeto do Instituto Evoluir com foco em boas práticas de HTML e CSS.', null],
-        ['Estoque de Produtos', 'Java / Spring Boot', 'API REST com cadastro, busca, listagem e exclusão, com testes JUnit e Mockito.', null],
-        ['Sistema de Aprovação de Despesas', 'Java', 'Simulação do padrão Chain of Responsibility com limites de aprovação por responsável.', null],
-        ['Banco Java', 'Java / POO', 'Banco fictício desenvolvido em VS Code para praticar conceitos de orientação a objetos.', null],
-        ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com VS Code utilizando ícones em vez de imagens.', null],
+        ['Currículo Profissional', 'React / TypeScript', 'Redesign responsivo do currículo com identidade visual inspirada em Matrix, temas personalizáveis, tradução PT/EN, página de projetos e impressão preparada para PDF.', null, 'https://github.com/thales-boardman/novo-curr-culo'],
+        ['Landing Page Obra Fácil', 'HTML / CSS', 'Projeto do Instituto Evoluir com foco em boas práticas de HTML e CSS.', null, 'https://github.com/thales-boardman/obra-facil-landing-page'],
+        ['Estoque de Produtos', 'Java / Spring Boot', 'API REST com cadastro, busca, listagem e exclusão, com testes JUnit e Mockito.', null, 'https://github.com/thales-boardman/Estoque-Produtos'],
+        ['Sistema de Aprovação de Despesas', 'Java', 'Simulação do padrão Chain of Responsibility com limites de aprovação por responsável.', null, 'https://github.com/thales-boardman/Sistema-de-Aprovacao-de-Despesas'],
+        ['Banco Java', 'Java / POO', 'Banco fictício desenvolvido em VS Code para praticar conceitos de orientação a objetos.', null, 'https://github.com/thales-boardman/Banco-Java'],
+        ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com VS Code utilizando ícones em vez de imagens.', null, 'https://github.com/thales-boardman/jogo-da-mem-ria'],
         ['Projeto História', 'HTML / CSS / React', 'Site pessoal sobre acontecimentos históricos, atualmente em desenvolvimento.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
       ]
     : [
-        ['Professional Resume', 'React / TypeScript', 'Responsive résumé redesign with a Matrix-inspired visual identity, customizable themes, PT/EN translation, a projects page, and PDF-ready printing.', 'https://github.com/thales-boardman/novo-curr-culo'],
-        ['Obra Fácil Landing Page', 'HTML / CSS', 'Instituto Evoluir course project focused on HTML and CSS best practices.', null],
-        ['Product Inventory', 'Java / Spring Boot', 'REST API for registration, search, listing, and deletion, with JUnit and Mockito tests.', null],
-        ['Expense Approval System', 'Java', 'Chain of Responsibility implementation with approval limits for each responsible role.', null],
-        ['Java Bank', 'Java / OOP', 'Fictional bank application developed in VS Code to practice object-oriented concepts.', null],
-        ['Memory Game', 'JavaScript', 'Game built in VS Code using icons instead of images.', null],
+        ['Professional Resume', 'React / TypeScript', 'Responsive résumé redesign with a Matrix-inspired visual identity, customizable themes, PT/EN translation, a projects page, and PDF-ready printing.', null, 'https://github.com/thales-boardman/novo-curr-culo'],
+        ['Obra Fácil Landing Page', 'HTML / CSS', 'Instituto Evoluir course project focused on HTML and CSS best practices.', null, 'https://github.com/thales-boardman/obra-facil-landing-page'],
+        ['Product Inventory', 'Java / Spring Boot', 'REST API for registration, search, listing, and deletion, with JUnit and Mockito tests.', null, 'https://github.com/thales-boardman/Estoque-Produtos'],
+        ['Expense Approval System', 'Java', 'Chain of Responsibility implementation with approval limits for each responsible role.', null, 'https://github.com/thales-boardman/Sistema-de-Aprovacao-de-Despesas'],
+        ['Java Bank', 'Java / OOP', 'Fictional bank application developed in VS Code to practice object-oriented concepts.', null, 'https://github.com/thales-boardman/Banco-Java'],
+        ['Memory Game', 'JavaScript', 'Game built in VS Code using icons instead of images.', null, 'https://github.com/thales-boardman/jogo-da-mem-ria'],
         ['History Project', 'HTML / CSS / React', 'Personal website about historical events, currently under development.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
       ]
 
@@ -275,21 +275,21 @@ function PrintDocument({ language }: { language: Language }) {
       ]
   const personal: Array<[string, string, string, string | null, (string | null)?]> = isPt
     ? [
-        ['Currículo Profissional', 'React / TypeScript', 'Redesign responsivo com temas, tradução PT/EN, página de projetos e impressão em PDF.', 'https://github.com/thales-boardman/novo-curr-culo'],
-        ['Landing Page Obra Fácil', 'HTML / CSS', 'Projeto do Instituto Evoluir com boas práticas de HTML e CSS.', null],
-        ['Estoque de Produtos', 'Java / Spring Boot', 'API REST com cadastro, busca, listagem e exclusão, com testes JUnit e Mockito.', null],
-        ['Sistema de Aprovação de Despesas', 'Java', 'Simulação do padrão Chain of Responsibility com limites de aprovação por responsável.', null],
-        ['Banco Java', 'Java / POO', 'Banco fictício para praticar conceitos de orientação a objetos.', null],
-        ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com ícones em vez de imagens.', null],
+        ['Currículo Profissional', 'React / TypeScript', 'Redesign responsivo com temas, tradução PT/EN, página de projetos e impressão em PDF.', null, 'https://github.com/thales-boardman/novo-curr-culo'],
+        ['Landing Page Obra Fácil', 'HTML / CSS', 'Projeto do Instituto Evoluir com boas práticas de HTML e CSS.', null, 'https://github.com/thales-boardman/obra-facil-landing-page'],
+        ['Estoque de Produtos', 'Java / Spring Boot', 'API REST com cadastro, busca, listagem e exclusão, com testes JUnit e Mockito.', null, 'https://github.com/thales-boardman/Estoque-Produtos'],
+        ['Sistema de Aprovação de Despesas', 'Java', 'Simulação do padrão Chain of Responsibility com limites de aprovação por responsável.', null, 'https://github.com/thales-boardman/Sistema-de-Aprovacao-de-Despesas'],
+        ['Banco Java', 'Java / POO', 'Banco fictício para praticar conceitos de orientação a objetos.', null, 'https://github.com/thales-boardman/Banco-Java'],
+        ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com ícones em vez de imagens.', null, 'https://github.com/thales-boardman/jogo-da-mem-ria'],
         ['Projeto História', 'HTML / CSS / React', 'Site pessoal sobre acontecimentos históricos, atualmente em desenvolvimento.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
       ]
     : [
-        ['Professional Resume', 'React / TypeScript', 'Responsive redesign with themes, PT/EN translation, a projects page, and PDF-ready printing.', 'https://github.com/thales-boardman/novo-curr-culo'],
-        ['Obra Fácil Landing Page', 'HTML / CSS', 'Instituto Evoluir course project following HTML and CSS best practices.', null],
-        ['Product Inventory', 'Java / Spring Boot', 'REST API for registration, search, listing, and deletion, with JUnit and Mockito tests.', null],
-        ['Expense Approval System', 'Java', 'Chain of Responsibility implementation with approval limits for each role.', null],
-        ['Java Bank', 'Java / OOP', 'Fictional bank application for practicing object-oriented concepts.', null],
-        ['Memory Game', 'JavaScript', 'Game developed using icons instead of images.', null],
+        ['Professional Resume', 'React / TypeScript', 'Responsive redesign with themes, PT/EN translation, a projects page, and PDF-ready printing.', null, 'https://github.com/thales-boardman/novo-curr-culo'],
+        ['Obra Fácil Landing Page', 'HTML / CSS', 'Instituto Evoluir course project following HTML and CSS best practices.', null, 'https://github.com/thales-boardman/obra-facil-landing-page'],
+        ['Product Inventory', 'Java / Spring Boot', 'REST API for registration, search, listing, and deletion, with JUnit and Mockito tests.', null, 'https://github.com/thales-boardman/Estoque-Produtos'],
+        ['Expense Approval System', 'Java', 'Chain of Responsibility implementation with approval limits for each role.', null, 'https://github.com/thales-boardman/Sistema-de-Aprovacao-de-Despesas'],
+        ['Java Bank', 'Java / OOP', 'Fictional bank application for practicing object-oriented concepts.', null, 'https://github.com/thales-boardman/Banco-Java'],
+        ['Memory Game', 'JavaScript', 'Game developed using icons instead of images.', null, 'https://github.com/thales-boardman/jogo-da-mem-ria'],
         ['History Project', 'HTML / CSS / React', 'Personal website about historical events, currently under development.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
       ]
 
@@ -369,8 +369,8 @@ function PrintDocument({ language }: { language: Language }) {
               <h3>{title}</h3>
               <p className="print-project-type">{type}</p>
               <p>{description}</p>
-              {link && <p className="print-link">{link}</p>}
-              {repositoryLink && <p className="print-link">{repositoryLink}</p>}
+              {link && <p className="print-link">{isPt ? 'Site:' : 'Website:'} {link}</p>}
+              {repositoryLink && <p className="print-link">GitHub: {repositoryLink}</p>}
             </article>
           ))}
         </div>
