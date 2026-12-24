@@ -194,6 +194,7 @@ function ProjectsPage({ language, onResume }: { language: Language; onResume: ()
         ['Banco Java', 'Java / POO', 'Banco fictício desenvolvido em VS Code para praticar conceitos de orientação a objetos.', null, 'https://github.com/thales-boardman/Banco-Java'],
         ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com VS Code utilizando ícones em vez de imagens.', null, 'https://github.com/thales-boardman/jogo-da-mem-ria'],
         ['Projeto História', 'React / Node.js / Express / PostgreSQL', 'Site pessoal sobre acontecimentos históricos. Desenvolvi uma aplicação full-stack com React, Node.js, Express e PostgreSQL, incluindo autenticação com senhas protegidas por scrypt, sessões e favoritos persistidos por usuário; validei o fluxo de cadastro, login e persistência de dados.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
+        ['Estante de Livros', 'React / Node.js / Express / PostgreSQL', 'Aplicação full stack para catalogar livros lidos e publicar avaliações pessoais, com busca, filtros, ordenação, páginas individuais e painel administrativo.', 'https://thales-boardman.github.io/Estante_de_livros/', 'https://github.com/thales-boardman/Estante_de_livros'],
       ]
     : [
         ['Professional Resume', 'React / TypeScript', 'Responsive résumé redesign with a Matrix-inspired visual identity, customizable themes, PT/EN translation, a projects page, and PDF-ready printing.', null, 'https://github.com/thales-boardman/novo-curr-culo'],
@@ -203,6 +204,7 @@ function ProjectsPage({ language, onResume }: { language: Language; onResume: ()
         ['Java Bank', 'Java / OOP', 'Fictional bank application developed in VS Code to practice object-oriented concepts.', null, 'https://github.com/thales-boardman/Banco-Java'],
         ['Memory Game', 'JavaScript', 'Game built in VS Code using icons instead of images.', null, 'https://github.com/thales-boardman/jogo-da-mem-ria'],
         ['History Project', 'React / Node.js / Express / PostgreSQL', 'Personal website about historical events. Built a full-stack application with React, Node.js, Express, and PostgreSQL, including authentication with scrypt-protected passwords, sessions, and user-specific persisted favorites; validated the sign-up, login, and data persistence flow.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
+        ['Bookshelf', 'React / Node.js / Express / PostgreSQL', 'Full-stack application to catalog read books and publish personal reviews, with search, filters, sorting, individual pages, and an admin panel.', 'https://thales-boardman.github.io/Estante_de_livros/', 'https://github.com/thales-boardman/Estante_de_livros'],
       ]
 
   return (
@@ -282,6 +284,7 @@ function PrintDocument({ language }: { language: Language }) {
         ['Banco Java', 'Java / POO', 'Banco fictício para praticar conceitos de orientação a objetos.', null, 'https://github.com/thales-boardman/Banco-Java'],
         ['Jogo da Memória', 'JavaScript', 'Jogo desenvolvido com ícones em vez de imagens.', null, 'https://github.com/thales-boardman/jogo-da-mem-ria'],
         ['Projeto História', 'React / Node.js / Express / PostgreSQL', 'Site pessoal sobre acontecimentos históricos. Desenvolvi uma aplicação full-stack com React, Node.js, Express e PostgreSQL, incluindo autenticação com senhas protegidas por scrypt, sessões e favoritos persistidos por usuário; validei o fluxo de cadastro, login e persistência de dados.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
+        ['Estante de Livros', 'React / Node.js / Express / PostgreSQL', 'Aplicação full stack para catalogar livros lidos e publicar avaliações pessoais, com busca, filtros, ordenação, páginas individuais e painel administrativo.', 'https://thales-boardman.github.io/Estante_de_livros/', 'https://github.com/thales-boardman/Estante_de_livros'],
       ]
     : [
         ['Professional Resume', 'React / TypeScript', 'Responsive redesign with themes, PT/EN translation, a projects page, and PDF-ready printing.', null, 'https://github.com/thales-boardman/novo-curr-culo'],
@@ -291,6 +294,7 @@ function PrintDocument({ language }: { language: Language }) {
         ['Java Bank', 'Java / OOP', 'Fictional bank application for practicing object-oriented concepts.', null, 'https://github.com/thales-boardman/Banco-Java'],
         ['Memory Game', 'JavaScript', 'Game developed using icons instead of images.', null, 'https://github.com/thales-boardman/jogo-da-mem-ria'],
         ['History Project', 'React / Node.js / Express / PostgreSQL', 'Personal website about historical events. Built a full-stack application with React, Node.js, Express, and PostgreSQL, including authentication with scrypt-protected passwords, sessions, and user-specific persisted favorites; validated the sign-up, login, and data persistence flow.', 'https://thales-boardman.github.io/Projeto-Historia/', 'https://github.com/thales-boardman/Projeto-Historia'],
+        ['Bookshelf', 'React / Node.js / Express / PostgreSQL', 'Full-stack application to catalog read books and publish personal reviews, with search, filters, sorting, individual pages, and an admin panel.', 'https://thales-boardman.github.io/Estante_de_livros/', 'https://github.com/thales-boardman/Estante_de_livros'],
       ]
 
   return (
